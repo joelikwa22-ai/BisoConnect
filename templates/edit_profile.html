@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Modifier profil</title>
+</head>
+<body>
+
+<h1>Modifier mon profil</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+```
+{% csrf_token %}
+
+<p>Bio :</p>
+
+<textarea
+    name="bio"
+    rows="6"
+    cols="60"
+>{{ profile.bio }}</textarea>
+
+<br><br>
+
+<p>Photo de profil :</p>
+
+<input
+    type="file"
+    name="profile_picture"
+>
+
+<br><br>
+
+<button type="submit">
+    Enregistrer
+</button>
+```
+
+</form>
+
+<br>
+
+<a href="/profile/{{ request.user.username }}/">
+    Retour au profil
+</a>
+
+</body>
+</html>

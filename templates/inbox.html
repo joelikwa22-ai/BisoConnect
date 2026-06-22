@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Messagerie</title>
+</head>
+<body>
+
+<h1>💌 Messagerie</h1>
+
+<a href="{% url 'home' %}">
+    🏠 Retour à l'accueil
+</a>
+
+<hr>
+
+{% for conversation in conversations %}
+
+    {% for user in conversation.participants.all %}
+
+        {% if user != request.user %}
+
+            <p>
+                <a href="{% url 'conversation_detail' conversation.id %}">
+                    💬 {{ user.username }}
+                </a>
+            </p>
+
+        {% endif %}
+
+    {% endfor %}
+
+{% empty %}
+
+    <p>
+        Aucun message.
+    </p>
+
+{% endfor %}
+
+</body>
+</html>

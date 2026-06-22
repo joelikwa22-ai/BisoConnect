@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Recherche d'utilisateurs - BisoConnect</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+
+        h1{
+            color: #333;
+        }
+
+        .card{
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        input[type="text"]{
+            padding: 10px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button{
+            padding: 10px 15px;
+            border: none;
+            background: #1877f2;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: #166fe5;
+        }
+
+        a{
+            text-decoration: none;
+            color: #1877f2;
+            font-weight: bold;
+        }
+
+        a:hover{
+            text-decoration: underline;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <h1>Rechercher un utilisateur</h1>
+
+    <form method="GET">
+
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="Nom d'utilisateur..."
+        >
+
+        <button type="submit">
+            Rechercher
+        </button>
+
+    </form>
+
+    <br>
+
+    {% for user in users %}
+
+        <div class="card">
+
+            <a href="{% url 'profile' user.username %}">
+                {{ user.username }}
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        {% if query %}
+
+            <div class="card">
+                Aucun utilisateur trouvé.
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+</body>
+</html>

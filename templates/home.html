@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>BisoConnect</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar{
+            background: #1877f2;
+            color: white;
+            padding: 15px;
+        }
+
+        .navbar a{
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .container{
+            width: 70%;
+            margin: 20px auto;
+        }
+
+        .card{
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        textarea{
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]{
+            width: 70%;
+            padding: 8px;
+        }
+
+        button{
+            background: #1877f2;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: #166fe5;
+        }
+
+        .comment{
+            background: #f5f5f5;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 8px;
+            margin-left: 20px;
+        }
+
+        .meta{
+            color: gray;
+            font-size: 12px;
+        }
+
+        .user-header{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .avatar{
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .comment-avatar{
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .default-avatar{
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .post-image{
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+
+    <strong>BisoConnect</strong>
+
+    {% if user.is_authenticated %}
+
+        | Bonjour {{ user.username }}
+
+        <a href="{% url 'profile' user.username %}">
+            Mon profil
+        </a>
+
+
+<a href="{% url 'inbox' %}">
+    💌 Messages ({{ unread_messages }})
+</a>
+
+|
+
+<a href="{% url 'notifications' %}">
+    🔔 Notifications ({{ unread_notifications }})
+</a>
+
+      <a href="{% url 'search_users' %}">
+    🔍 Rechercher
+</a>
+
+
+<a href="{% url 'logout' %}">
+    Déconnexion
+</a>
+
+    {% else %}
+
+        <a href="{% url 'register' %}">
+            Inscription
+        </a>
+
+        <a href="{% url 'login' %}">
+            Connexion
+        </a>
+
+    {% endif %}
+
+</div>
+
+<div class="container">
+
+    {% if user.is_authenticated %}
+
+        <div class="card">
+
+            <h3>Créer une publication</h3>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <textarea
+                    name="content"
+                    rows="4"
+                    placeholder="Quoi de neuf ?"></textarea>
+
+                <br><br>
+
+                <input
+                    type="file"
+                    name="image"
+                    accept="image/*"
+                >
+
+                <br><br>
+
+                <button type="submit">
+                    Publier
+                </button>
+
+            </form>
+
+        </div>
+
+    {% endif %}
+
+    {% for post in posts %}
+
+        <div class="card">
+
+            <div class="user-header">
+
+                {% if post.author.profile.profile_picture %}
+
+                    <img
+                        src="{{ post.author.profile.profile_picture.url }}"
+                        alt="Photo de profil"
+                        class="avatar"
+                    >
+
+                {% else %}
+
+                    <div
+                        class="default-avatar"
+                        style="width:50px;height:50px;"
+                    >
+                        👤
+                    </div>
+
+                {% endif %}
+
+                <div>
+
+                    <strong>{{ post.author.username }}</strong>
+
+                    <br>
+
+                    <span class="meta">
+                        {{ post.created_at }}
+                    </span>
+
+                </div>
+
+            </div>
+
+            <p>{{ post.content }}</p>
+
+            {% if post.image %}
+
+                <img
+                    src="{{ post.image.url }}"
+                    alt="Image de publication"
+                    class="post-image"
+                >
+
+            {% endif %}
+
+            <br><br>
+
+            ❤️ {{ post.total_likes }} Like(s)
+            |
+            💬 {{ post.total_comments }} Commentaire(s)
+
+            {% if user.is_authenticated and user == post.author %}
+
+                |
+
+                <a
+                    href="{% url 'delete_post' post.id %}"
+                    onclick="return confirm('Supprimer cette publication ?');"
+                    style="color:red;text-decoration:none;"
+                >
+                    🗑️ Supprimer
+                </a>
+
+                |
+
+                <a
+                    href="{% url 'edit_post' post.id %}"
+                    style="text-decoration:none;"
+                >
+                    ✏️ Modifier
+                </a>
+
+            {% endif %}
+
+            {% if user.is_authenticated %}
+
+                <br><br>
+
+                <a href="{% url 'like_post' post.id %}">
+                    ❤️ J'aime / Retirer le Like
+                </a>
+
+                <br><br>
+
+                <form method="POST" action="{% url 'add_comment' post.id %}">
+
+                    {% csrf_token %}
+
+                    <input
+                        type="text"
+                        name="content"
+                        placeholder="Écrire un commentaire..."
+                        required
+                    >
+
+                    <button type="submit">
+                        Commenter
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+            <br>
+
+            {% for comment in post.comments.all %}
+
+                <div class="comment">
+
+                    <div class="user-header">
+
+                        {% if comment.author.profile.profile_picture %}
+
+                            <img
+                                src="{{ comment.author.profile.profile_picture.url }}"
+                                alt="Photo de profil"
+                                class="comment-avatar"
+                            >
+
+                        {% else %}
+
+                            <div
+                                class="default-avatar"
+                                style="width:35px;height:35px;"
+                            >
+                                👤
+                            </div>
+
+                        {% endif %}
+
+                        <div>
+
+                            <strong>{{ comment.author.username }}</strong>
+
+                            <br>
+
+                            <span class="meta">
+                                {{ comment.created_at }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    {{ comment.content }}
+
+                </div>
+
+            {% empty %}
+
+                <div class="comment">
+                    Aucun commentaire.
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="card">
+            Aucune publication.
+        </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

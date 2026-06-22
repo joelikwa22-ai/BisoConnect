@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversation</title>
+</head>
+<body>
+
+<h1>💌 Conversation</h1>
+
+<a href="{% url 'inbox' %}">
+    ⬅ Retour à la messagerie
+</a>
+
+<hr>
+
+{% for message in messages %}
+
+    <p>
+        <strong>{{ message.sender.username }}</strong>
+        :
+        {{ message.content }}
+    </p>
+
+    <small>
+        {{ message.created_at }}
+    </small>
+
+    <hr>
+
+{% empty %}
+
+    <p>
+        Aucun message.
+    </p>
+
+{% endfor %}
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <input
+        type="text"
+        name="content"
+        placeholder="Votre message..."
+        required
+    >
+
+    <button type="submit">
+        Envoyer
+    </button>
+
+</form>
+
+</body>
+</html>

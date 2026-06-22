@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier la publication - BisoConnect</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+
+        .container{
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .card{
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        textarea{
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+
+        .post-image{
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        button{
+            background: #1877f2;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: #166fe5;
+        }
+
+        .back-link{
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #1877f2;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>Modifier la publication</h2>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <textarea
+                    name="content"
+                    rows="5"
+                >{{ post.content }}</textarea>
+
+                <br><br>
+
+                {% if post.image %}
+
+                    <img
+                        src="{{ post.image.url }}"
+                        alt="Image de la publication"
+                        class="post-image"
+                    >
+
+                    <br>
+
+                {% endif %}
+
+                <input
+                    type="file"
+                    name="image"
+                    accept="image/*"
+                >
+
+                <br><br>
+
+                <button type="submit">
+                    Enregistrer les modifications
+                </button>
+
+            </form>
+
+            <a href="{% url 'home' %}" class="back-link">
+                ← Retour à l'accueil
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

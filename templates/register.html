@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscription</title>
+</head>
+<body>
+
+<h1>Créer un compte BisoConnect</h1>
+
+{% if form.errors %}
+<div style="color:red;">
+    {{ form.errors }}
+</div>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        S'inscrire
+    </button>
+</form>
+
+<p>
+    <a href="/login/">Déjà un compte ? Se connecter</a>
+</p>
+
+</body>
+</html>

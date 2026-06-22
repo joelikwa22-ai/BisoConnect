@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications</title>
+</head>
+<body>
+
+<h1>🔔 Notifications</h1>
+
+<a href="/">
+    Retour à l'accueil
+</a>
+
+<hr>
+
+{% for notification in notifications %}
+
+    <p>
+        {{ notification.message }}
+    </p>
+
+    <small>
+        {{ notification.created_at }}
+    </small>
+
+    <hr>
+
+{% empty %}
+
+    <p>
+        Aucune notification.
+    </p>
+
+{% endfor %}
+
+</body>
+</html>
